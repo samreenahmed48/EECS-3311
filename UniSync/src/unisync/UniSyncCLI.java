@@ -6,6 +6,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Scanner;
 
+import unisync.agent.PlanningAgent;
 import unisync.model.AcademicTask;
 import unisync.model.Commitment;
 import unisync.model.Course;
@@ -44,6 +45,7 @@ public class UniSyncCLI {
                     case 8 -> generateSchedule();
                     case 9 -> analyzeWorkload();
                     case 10 -> checkConflicts();
+                    case 11 -> askAI();
                     case 0 -> {
                         System.out.println("Goodbye!");
                         running = false;
@@ -69,6 +71,7 @@ public class UniSyncCLI {
         System.out.println("8. Generate Weekly Study Plan");
         System.out.println("9. Analyze Weekly Workload");
         System.out.println("10. Check Scheduling Conflicts");
+        System.out.println("11. Ask AI Planning Assistant");
         System.out.println("0. Exit");
     }
 
@@ -88,7 +91,8 @@ public class UniSyncCLI {
     }
 
     private LocalDate readDate(String prompt) {
-        return LocalDate.parse(readText(prompt + " (YYYY-MM-DD): "));
+        return LocalDate.parse(
+                readText(prompt + " (YYYY-MM-DD): "));
     }
 
     private LocalDateTime readDateTime(String prompt) {
@@ -99,6 +103,11 @@ public class UniSyncCLI {
     private void addCourse() {
         String code = readText("Course code: ");
         String name = readText("Course name: ");
+
+        if (code.isBlank() || name.isBlank()) {
+            System.out.println("Course code and name cannot be empty.");
+            return;
+        }
 
         data.addCourse(new Course(code, name));
         System.out.println("Course added!");
@@ -121,6 +130,12 @@ public class UniSyncCLI {
         String code = readText("Course code: ");
         LocalDate due = readDate("Due date");
         int hours = readInt("Estimated hours: ");
+
+        if (title.isBlank() || code.isBlank() || hours <= 0) {
+            System.out.println(
+                    "Enter a title, course code, and positive hours.");
+            return;
+        }
 
         data.addTask(new AcademicTask(
                 title, type, code, due, hours));
@@ -237,6 +252,41 @@ public class UniSyncCLI {
 
         if (!found) {
             System.out.println("No commitment conflicts found.");
+        }
+    }
+
+    // NEW: AI PLANNING ASSISTANT
+
+    private void askAI() {
+        System.out.println("\n========== AI Planning Assistant ==========");
+        System.out.println(
+                "Ask about your assignments, deadlines, or weekly schedule.");
+
+        String question = readText("\nYour question: ");
+
+        if (question.isBlank()) {
+            System.out.println("Please enter a question.");
+            return;
+        }
+
+        System.out.println("\nUniSync AI is thinking...\n");
+
+        PlanningAgent agent = new PlanningAgent(data);
+
+        try {
+            String response = agent.askPlanningAssistant(
+                    question,
+                    LocalDate.now()
+            );
+
+            System.out.println("========== UniSync AI ==========");
+            System.out.println(response);
+            System.out.println("===============================");
+
+        } catch (Exception e) {
+            System.out.println(
+                    "Unable to contact the AI Assistant: "
+                    + e.getMessage());
         }
     }
 
