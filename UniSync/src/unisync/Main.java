@@ -7,6 +7,9 @@ import unisync.model.Commitment;
 import unisync.model.StudentData;
 import unisync.planner.ConflictDetector;
 
+import unisync.planner.WorkloadAnalyzer;
+
+
 import java.util.List;
 import unisync.model.StudySession;
 import unisync.planner.WeeklyScheduler;
@@ -106,6 +109,20 @@ public class Main {
 		for (StudySession session : studyPlan) {
 		    System.out.println(session);
 		}
+
+		System.out.println("\nWorkload Analysis Test:");
+		
+		WorkloadAnalyzer analyzer = new WorkloadAnalyzer();
+		
+		int weeklyHours = analyzer.calculateWeeklyHours(
+		        studentData, LocalDate.of(2026, 11, 16));
+		
+		System.out.println("Total hours: " + weeklyHours);
+		System.out.println("Workload level: "
+		        + analyzer.getWorkloadLevel(weeklyHours));
+		
+		System.out.println(analyzer.generateWorkloadSummary(
+		        studentData, LocalDate.of(2026, 11, 16)));
 
 
     }
