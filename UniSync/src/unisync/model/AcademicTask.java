@@ -1,4 +1,3 @@
-
 package unisync.model;
 
 import java.time.LocalDate;
@@ -49,6 +48,11 @@ public class AcademicTask {
 
     public void markCompleted() {
         this.completed = true;
+    }
+
+    // NEW: Allows completed tasks to be undone
+    public void markIncomplete() {
+        this.completed = false;
     }
 
     @Override

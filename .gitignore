@@ -1,0 +1,25 @@
+# Credentials and local settings
+.env
+.env.*
+!.env.example
+config.local.json
+*.key
+*.pem
+
+# Eclipse / Java generated output
+bin/
+out/
+target/
+build/
+*.class
+*.log
+
+# IDE / operating system files
+.DS_Store
+__MACOSX/
+._*
+.metadata/
+.settings/
+*.swp
+
+# Keep project source, reports, diagrams, and README tracked.

@@ -1,4 +1,3 @@
-
 package unisync;
 
 import java.time.LocalDate;
@@ -7,23 +6,36 @@ import java.util.List;
 import java.util.Scanner;
 
 import unisync.agent.PlanningAgent;
+import unisync.factory.AcademicTaskFactory;
+import unisync.factory.AssignmentFactory;
+import unisync.factory.QuizFactory;
+import unisync.factory.ExamFactory;
 import unisync.model.AcademicTask;
 import unisync.model.Commitment;
 import unisync.model.Course;
 import unisync.model.StudentData;
 import unisync.model.StudySession;
-import unisync.planner.ConflictDetector;
-import unisync.planner.WeeklyScheduler;
-import unisync.planner.WorkloadAnalyzer;
+import unisync.planner.EarliestDeadlineStrategy;
+import unisync.planner.PlanningFacade;
+import unisync.planner.ShortestTaskStrategy;
+import unisync.observer.TaskNotificationObserver;
+import unisync.command.CommandManager;
+import unisync.command.CompleteTaskCommand;
 
 public class UniSyncCLI {
 
     private final StudentData data;
     private final Scanner scanner;
+    private final PlanningFacade planningFacade;
+    private final CommandManager commandManager = new CommandManager();
 
     public UniSyncCLI(StudentData data) {
         this.data = data;
         this.scanner = new Scanner(System.in);
+        this.planningFacade = new PlanningFacade();
+
+        // Register observer to receive notifications
+        this.data.addObserver(new TaskNotificationObserver());
     }
 
     public void start() {
@@ -46,6 +58,7 @@ public class UniSyncCLI {
                     case 9 -> analyzeWorkload();
                     case 10 -> checkConflicts();
                     case 11 -> askAI();
+                    case 12 -> undoLastAction();
                     case 0 -> {
                         System.out.println("Goodbye!");
                         running = false;
@@ -53,6 +66,7 @@ public class UniSyncCLI {
                     default -> System.out.println(
                             "Invalid option. Try again.");
                 }
+
             } catch (RuntimeException e) {
                 System.out.println("Error: " + e.getMessage());
             }
@@ -72,6 +86,7 @@ public class UniSyncCLI {
         System.out.println("9. Analyze Weekly Workload");
         System.out.println("10. Check Scheduling Conflicts");
         System.out.println("11. Ask AI Planning Assistant");
+        System.out.println("12. Undo Last Task Completion");
         System.out.println("0. Exit");
     }
 
@@ -105,7 +120,8 @@ public class UniSyncCLI {
         String name = readText("Course name: ");
 
         if (code.isBlank() || name.isBlank()) {
-            System.out.println("Course code and name cannot be empty.");
+            System.out.println(
+                    "Course code and name cannot be empty.");
             return;
         }
 
@@ -124,9 +140,32 @@ public class UniSyncCLI {
         }
     }
 
+    // FACTORY METHOD PATTERN:
+    // The selected factory creates the academic task.
+
     private void addTask() {
+
         String title = readText("Task title: ");
-        String type = readText("Type (Assignment/Quiz/Exam): ");
+
+        System.out.println("\nSelect task type:");
+        System.out.println("1. Assignment");
+        System.out.println("2. Quiz");
+        System.out.println("3. Exam");
+
+        int typeChoice = readInt("Enter task type (1-3): ");
+
+        AcademicTaskFactory factory;
+
+        switch (typeChoice) {
+            case 1 -> factory = new AssignmentFactory();
+            case 2 -> factory = new QuizFactory();
+            case 3 -> factory = new ExamFactory();
+            default -> {
+                System.out.println("Invalid task type.");
+                return;
+            }
+        }
+
         String code = readText("Course code: ");
         LocalDate due = readDate("Due date");
         int hours = readInt("Estimated hours: ");
@@ -137,10 +176,13 @@ public class UniSyncCLI {
             return;
         }
 
-        data.addTask(new AcademicTask(
-                title, type, code, due, hours));
+        AcademicTask task = factory.createTask(
+                title, code, due, hours);
 
-        System.out.println("Task added!");
+        data.addTask(task);
+
+        System.out.println(
+                task.getType() + " added successfully!");
     }
 
     private void viewTasks() {
@@ -152,7 +194,8 @@ public class UniSyncCLI {
         }
 
         for (int i = 0; i < tasks.size(); i++) {
-            System.out.println((i + 1) + ". " + tasks.get(i));
+            System.out.println(
+                    (i + 1) + ". " + tasks.get(i));
         }
     }
 
@@ -163,7 +206,9 @@ public class UniSyncCLI {
             return;
         }
 
-        int index = readInt("Task number to complete: ") - 1;
+        int index = readInt(
+                "Task number to complete: ") - 1;
+
         List<AcademicTask> tasks = data.getTasks();
 
         if (index < 0 || index >= tasks.size()) {
@@ -171,7 +216,8 @@ public class UniSyncCLI {
             return;
         }
 
-        tasks.get(index).markCompleted();
+        commandManager.executeCommand(
+                new CompleteTaskCommand(data, tasks.get(index)));
         System.out.println("Task completed!");
     }
 
@@ -192,6 +238,18 @@ public class UniSyncCLI {
         System.out.println("Commitment added!");
     }
 
+    private void undoLastAction() {
+
+        if (!commandManager.canUndo()) {
+            System.out.println("No actions available to undo.");
+            return;
+        }
+
+        commandManager.undoLastCommand();
+
+        System.out.println("Last task completion undone successfully!");
+    }
+    
     private void viewCommitments() {
         if (data.getCommitments().isEmpty()) {
             System.out.println("No commitments found.");
@@ -203,15 +261,45 @@ public class UniSyncCLI {
         }
     }
 
+    // FACADE + STRATEGY PATTERNS
+
     private void generateSchedule() {
+
+        System.out.println(
+                "\n========== Scheduling Strategy ==========");
+        System.out.println("1. Earliest Deadline First");
+        System.out.println("2. Shortest Task First");
+
+        int strategyChoice = readInt(
+                "Choose scheduling strategy (1 or 2): ");
+
+        switch (strategyChoice) {
+            case 1 -> planningFacade.setSchedulingStrategy(
+                    new EarliestDeadlineStrategy());
+
+            case 2 -> planningFacade.setSchedulingStrategy(
+                    new ShortestTaskStrategy());
+
+            default -> {
+                System.out.println(
+                        "Invalid strategy. Please choose 1 or 2.");
+                return;
+            }
+        }
+
+        System.out.println(
+                "Selected strategy: "
+                + planningFacade.getSchedulingStrategyName());
+
         LocalDate weekStart = readDate("Week start date");
 
-        WeeklyScheduler scheduler = new WeeklyScheduler();
         List<StudySession> sessions =
-                scheduler.generateSchedule(data, weekStart);
+                planningFacade.generateWeeklyPlan(
+                        data, weekStart);
 
         if (sessions.isEmpty()) {
-            System.out.println("No study sessions generated.");
+            System.out.println(
+                    "No study sessions generated.");
             return;
         }
 
@@ -223,65 +311,62 @@ public class UniSyncCLI {
     private void analyzeWorkload() {
         LocalDate weekStart = readDate("Week start date");
 
-        WorkloadAnalyzer analyzer = new WorkloadAnalyzer();
+        String summary =
+                planningFacade.getWeeklyWorkload(
+                        data, weekStart);
 
-        System.out.println(
-                analyzer.generateWorkloadSummary(data, weekStart));
+        System.out.println(summary);
     }
 
     private void checkConflicts() {
-        List<Commitment> commitments = data.getCommitments();
-        ConflictDetector detector = new ConflictDetector();
-        boolean found = false;
+        List<String> conflicts =
+                planningFacade.findConflicts(data);
 
-        for (int i = 0; i < commitments.size(); i++) {
-            for (int j = i + 1; j < commitments.size(); j++) {
-
-                if (detector.hasConflict(
-                        commitments.get(i), commitments.get(j))) {
-
-                    System.out.println("Conflict between: "
-                            + commitments.get(i).getTitle()
-                            + " and "
-                            + commitments.get(j).getTitle());
-
-                    found = true;
-                }
-            }
+        if (conflicts.isEmpty()) {
+            System.out.println(
+                    "No commitment conflicts found.");
+            return;
         }
 
-        if (!found) {
-            System.out.println("No commitment conflicts found.");
+        for (String conflict : conflicts) {
+            System.out.println(
+                    "Conflict between: " + conflict);
         }
     }
 
-    // NEW: AI PLANNING ASSISTANT
-
     private void askAI() {
-        System.out.println("\n========== AI Planning Assistant ==========");
+        System.out.println(
+                "\n========== AI Planning Assistant ==========");
+
         System.out.println(
                 "Ask about your assignments, deadlines, or weekly schedule.");
 
         String question = readText("\nYour question: ");
 
         if (question.isBlank()) {
-            System.out.println("Please enter a question.");
+            System.out.println(
+                    "Please enter a question.");
             return;
         }
 
-        System.out.println("\nUniSync AI is thinking...\n");
+        System.out.println(
+                "\nUniSync AI is thinking...\n");
 
         PlanningAgent agent = new PlanningAgent(data);
 
         try {
-            String response = agent.askPlanningAssistant(
-                    question,
-                    LocalDate.now()
-            );
+            String response =
+                    agent.askPlanningAssistant(
+                            question,
+                            LocalDate.now());
 
-            System.out.println("========== UniSync AI ==========");
+            System.out.println(
+                    "========== UniSync AI ==========");
+
             System.out.println(response);
-            System.out.println("===============================");
+
+            System.out.println(
+                    "===============================");
 
         } catch (Exception e) {
             System.out.println(

@@ -1,0 +1,930 @@
+<?xml version='1.0' encoding='utf-8'?>
+<diagram program="umlet" version="15.1">
+  <zoom_level>10</zoom_level>
+  <element>
+    <id>UMLNote</id>
+    <coordinates>
+      <x>20</x>
+      <y>10</y>
+      <w>1960</w>
+      <h>65</h>
+    </coordinates>
+    <panel_attributes>UNISYNC | COMPLETE IMPLEMENTED CLASS MODEL | Based on Archive.zip Java sources
+All sections share one editable UMLet canvas; tests excluded from architecture; methods abbreviated as (...) for readability.</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLNote</id>
+    <coordinates>
+      <x>20</x>
+      <y>110</y>
+      <w>1960</w>
+      <h>65</h>
+    </coordinates>
+    <panel_attributes>1. DOMAIN MODEL | Academic tasks and student data</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>760</x>
+      <y>210</y>
+      <w>470</w>
+      <h>390</h>
+    </coordinates>
+    <panel_attributes>AcademicTask
+--
+- title : String
+- type : String
+- courseCode : String
+- dueDate : LocalDate
+- estimatedHours : int
+- completed : boolean
+--
++ AcademicTask(title : String, type : String, courseCode : String, dueDate : LocalDate, estimatedHours : int)
++ getTitle() : String
++ getType() : String
++ getCourseCode() : String
++ getDueDate() : LocalDate
++ getEstimatedHours() : int
++ isCompleted() : boolean
++ markCompleted() : void
++ markIncomplete() : void
++ toString() : String</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>120</x>
+      <y>620</y>
+      <w>390</w>
+      <h>110</h>
+    </coordinates>
+    <panel_attributes>AssignmentTask
+--
+--
++ AssignmentTask(...)
+--
++ AssignmentTask(title : String, courseCode : String, dueDate : LocalDate, estimatedHours : int)</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>760</x>
+      <y>620</y>
+      <w>390</w>
+      <h>110</h>
+    </coordinates>
+    <panel_attributes>QuizTask
+--
+--
++ QuizTask(...)
+--
++ QuizTask(title : String, courseCode : String, dueDate : LocalDate, estimatedHours : int)</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1400</x>
+      <y>620</y>
+      <w>390</w>
+      <h>110</h>
+    </coordinates>
+    <panel_attributes>ExamTask
+--
+--
++ ExamTask(...)
+--
++ ExamTask(title : String, courseCode : String, dueDate : LocalDate, estimatedHours : int)</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>305</x>
+      <y>590</y>
+      <w>700</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>690;10;10;30</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>945</x>
+      <y>590</y>
+      <w>60</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>50;10;10;30</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>985</x>
+      <y>590</y>
+      <w>620</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>10;10;610;30</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>40</x>
+      <y>830</y>
+      <w>420</w>
+      <h>250</h>
+    </coordinates>
+    <panel_attributes>Course
+--
+- courseCode : String
+- courseName : String
+--
++ Course(courseCode : String, courseName : String)
++ getCourseCode() : String
++ getCourseName() : String
++ setCourseCode(courseCode : String) : void
++ setCourseName(courseName : String) : void
++ toString() : String</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>540</x>
+      <y>830</y>
+      <w>420</w>
+      <h>290</h>
+    </coordinates>
+    <panel_attributes>Commitment
+--
+- title : String
+- category : String
+- startTime : LocalDateTime
+- endTime : LocalDateTime
+--
++ Commitment(title : String, category : String, startTime : LocalDateTime, endTime : LocalDateTime)
++ getTitle() : String
++ getCategory() : String
++ getStartTime() : LocalDateTime
++ getEndTime() : LocalDateTime
++ toString() : String</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1040</x>
+      <y>830</y>
+      <w>420</w>
+      <h>290</h>
+    </coordinates>
+    <panel_attributes>StudySession
+--
+- taskTitle : String
+- courseCode : String
+- startTime : LocalDateTime
+- endTime : LocalDateTime
+--
++ StudySession(taskTitle : String, courseCode : String, startTime : LocalDateTime, endTime : LocalDateTime)
++ getTaskTitle() : String
++ getCourseCode() : String
++ getStartTime() : LocalDateTime
++ getEndTime() : LocalDateTime
++ toString() : String</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1540</x>
+      <y>830</y>
+      <w>420</w>
+      <h>350</h>
+    </coordinates>
+    <panel_attributes>StudentData
+--
+- courses : List&lt;Course&gt;
+- tasks : List&lt;AcademicTask&gt;
+- commitments : List&lt;Commitment&gt;
+- observers : List&lt;StudentDataObserver&gt;
+--
++ StudentData()
++ addObserver(observer : StudentDataObserver) : void
++ removeObserver(observer : StudentDataObserver) : void
+- notifyObservers(message : String) : void
++ addCourse(course : Course) : void
++ addTask(task : AcademicTask) : void
++ addCommitment(commitment : Commitment) : void
++ completeTask(task : AcademicTask) : void
++ undoTaskCompletion(task : AcademicTask) : void
++ getCourses() : List&lt;Course&gt;
++ getTasks() : List&lt;AcademicTask&gt;
++ getCommitments() : List&lt;Commitment&gt;</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLNote</id>
+    <coordinates>
+      <x>20</x>
+      <y>1310</y>
+      <w>1960</w>
+      <h>65</h>
+    </coordinates>
+    <panel_attributes>2. PLANNING | Facade, scheduler, workload, conflicts, strategy</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>80</x>
+      <y>1410</y>
+      <w>460</w>
+      <h>270</h>
+    </coordinates>
+    <panel_attributes>PlanningFacade
+--
+- scheduler : WeeklyScheduler
+- analyzer : WorkloadAnalyzer
+- conflictDetector : ConflictDetector
+--
++ PlanningFacade()
++ setSchedulingStrategy(strategy : SchedulingStrategy) : void
++ getSchedulingStrategyName() : String
++ generateWeeklyPlan(data : StudentData, weekStart : LocalDate) : List&lt;StudySession&gt;
++ getWeeklyWorkload(data : StudentData, weekStart : LocalDate) : String
++ findConflicts(data : StudentData) : List&lt;String&gt;</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>660</x>
+      <y>1410</y>
+      <w>460</w>
+      <h>230</h>
+    </coordinates>
+    <panel_attributes>WeeklyScheduler
+--
+- strategy : SchedulingStrategy
+--
++ WeeklyScheduler()
++ WeeklyScheduler(strategy : SchedulingStrategy)
++ setStrategy(strategy : SchedulingStrategy) : void
++ getStrategyName() : String
++ generateSchedule(data : StudentData, weekStart : LocalDate) : List&lt;StudySession&gt;
+- hasConflict(start : LocalDateTime, end : LocalDateTime, commitments : List&lt;Commitment&gt;, sessions : List&lt;StudySession&gt;) : boolean</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1240</x>
+      <y>1410</y>
+      <w>350</w>
+      <h>160</h>
+    </coordinates>
+    <panel_attributes>WorkloadAnalyzer
+--
+--
++ calculateWeeklyHours(...) : int
++ getWorkloadLevel(...) : String
++ generateWorkloadSummary(...) : String
+--
++ calculateWeeklyHours(data : StudentData, weekStart : LocalDate) : int
++ getWorkloadLevel(hours : int) : String
++ generateWorkloadSummary(data : StudentData, weekStart : LocalDate) : String</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1640</x>
+      <y>1410</y>
+      <w>350</w>
+      <h>110</h>
+    </coordinates>
+    <panel_attributes>ConflictDetector
+--
+--
++ hasConflict(...) : boolean
+--
++ hasConflict(first : Commitment, second : Commitment) : boolean</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>760</x>
+      <y>1800</y>
+      <w>460</w>
+      <h>130</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;interface&gt;&gt;
+SchedulingStrategy
+--
+--
++ prioritizeTasks(...)
++ getName(...)
+--
+</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>450</x>
+      <y>1990</y>
+      <w>460</w>
+      <h>130</h>
+    </coordinates>
+    <panel_attributes>EarliestDeadlineStrategy
+--
+--
++ prioritizeTasks(...) : void
++ getName(...) : String
+--
++ prioritizeTasks(tasks : List&lt;AcademicTask&gt;) : void
++ getName() : String</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1170</x>
+      <y>1990</y>
+      <w>460</w>
+      <h>130</h>
+    </coordinates>
+    <panel_attributes>ShortestTaskStrategy
+--
+--
++ prioritizeTasks(...) : void
++ getName(...) : String
+--
++ prioritizeTasks(tasks : List&lt;AcademicTask&gt;) : void
++ getName() : String</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>670</x>
+      <y>1920</y>
+      <w>330</w>
+      <h>80</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;.</panel_attributes>
+    <additional_attributes>320;10;10;70</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>980</x>
+      <y>1920</y>
+      <w>430</w>
+      <h>80</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;.</panel_attributes>
+    <additional_attributes>10;10;420;70</additional_attributes>
+  </element>
+  <element>
+    <id>UMLNote</id>
+    <coordinates>
+      <x>20</x>
+      <y>2220</y>
+      <w>1960</w>
+      <h>65</h>
+    </coordinates>
+    <panel_attributes>3. FACTORY METHOD | Abstract creator and three concrete creators</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>750</x>
+      <y>2320</y>
+      <w>490</w>
+      <h>110</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;abstract&gt;&gt;
+AcademicTaskFactory
+--
+--
++ createTask(...) : AcademicTask
+--
++ createTask(title : String, courseCode : String, dueDate : LocalDate, estimatedHours : int) : AcademicTask</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>80</x>
+      <y>2500</y>
+      <w>440</w>
+      <h>110</h>
+    </coordinates>
+    <panel_attributes>AssignmentFactory
+--
+--
++ createTask(...) : AcademicTask
+--
++ createTask(title : String, courseCode : String, dueDate : LocalDate, estimatedHours : int) : AcademicTask</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>760</x>
+      <y>2500</y>
+      <w>440</w>
+      <h>110</h>
+    </coordinates>
+    <panel_attributes>QuizFactory
+--
+--
++ createTask(...) : AcademicTask
+--
++ createTask(title : String, courseCode : String, dueDate : LocalDate, estimatedHours : int) : AcademicTask</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1440</x>
+      <y>2500</y>
+      <w>440</w>
+      <h>110</h>
+    </coordinates>
+    <panel_attributes>ExamFactory
+--
+--
++ createTask(...) : AcademicTask
+--
++ createTask(title : String, courseCode : String, dueDate : LocalDate, estimatedHours : int) : AcademicTask</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>290</x>
+      <y>2420</y>
+      <w>715</w>
+      <h>90</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>705;10;10;80</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>970</x>
+      <y>2420</y>
+      <w>35</w>
+      <h>90</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>25;10;10;80</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>985</x>
+      <y>2420</y>
+      <w>685</w>
+      <h>90</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>10;10;675;80</additional_attributes>
+  </element>
+  <element>
+    <id>UMLNote</id>
+    <coordinates>
+      <x>20</x>
+      <y>2730</y>
+      <w>1960</w>
+      <h>65</h>
+    </coordinates>
+    <panel_attributes>4. OBSERVER | StudentData is subject; GUI and console observers implement listener interface</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>760</x>
+      <y>2830</y>
+      <w>450</w>
+      <h>110</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;interface&gt;&gt;
+StudentDataObserver
+--
+--
++ onDataChanged(...)
+--
+</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>400</x>
+      <y>3010</y>
+      <w>470</w>
+      <h>150</h>
+    </coordinates>
+    <panel_attributes>GUINotificationObserver
+--
+- notificationLabel : JLabel
+--
++ GUINotificationObserver(notificationLabel : JLabel)
++ onDataChanged(message : String) : void</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1150</x>
+      <y>3010</y>
+      <w>470</w>
+      <h>110</h>
+    </coordinates>
+    <panel_attributes>TaskNotificationObserver
+--
+--
++ onDataChanged(...) : void
+--
++ onDataChanged(message : String) : void</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>625</x>
+      <y>2930</y>
+      <w>370</w>
+      <h>90</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;.</panel_attributes>
+    <additional_attributes>360;10;10;80</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>975</x>
+      <y>2930</y>
+      <w>420</w>
+      <h>90</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;.</panel_attributes>
+    <additional_attributes>10;10;410;80</additional_attributes>
+  </element>
+  <element>
+    <id>UMLNote</id>
+    <coordinates>
+      <x>20</x>
+      <y>3230</y>
+      <w>1960</w>
+      <h>65</h>
+    </coordinates>
+    <panel_attributes>5. COMMAND | Invoker executes commands; concrete command calls StudentData</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>800</x>
+      <y>3330</y>
+      <w>420</w>
+      <h>130</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;interface&gt;&gt;
+Command
+--
+--
++ execute(...)
++ undo(...)
+--
+</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1400</x>
+      <y>3330</y>
+      <w>490</w>
+      <h>170</h>
+    </coordinates>
+    <panel_attributes>CommandManager
+--
+- history : Stack&lt;Command&gt;
+--
++ executeCommand(command : Command) : void
++ undoLastCommand() : void
++ canUndo() : boolean</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>800</x>
+      <y>3530</y>
+      <w>470</w>
+      <h>210</h>
+    </coordinates>
+    <panel_attributes>CompleteTaskCommand
+--
+- data : StudentData
+- task : AcademicTask
+- executed : boolean
+--
++ CompleteTaskCommand(data : StudentData, task : AcademicTask)
++ execute() : void
++ undo() : void</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1000</x>
+      <y>3450</y>
+      <w>45</w>
+      <h>90</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;.</panel_attributes>
+    <additional_attributes>10;10;35;80</additional_attributes>
+  </element>
+  <element>
+    <id>UMLNote</id>
+    <coordinates>
+      <x>20</x>
+      <y>3770</y>
+      <w>1960</w>
+      <h>65</h>
+    </coordinates>
+    <panel_attributes>6. AI AGENT | Agent builds context from StudentData and PlanningFacade; OpenAIService sends prompt</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>480</x>
+      <y>3870</y>
+      <w>520</w>
+      <h>210</h>
+    </coordinates>
+    <panel_attributes>PlanningAgent
+--
+- data : StudentData
+- planningFacade : PlanningFacade
+- aiService : OpenAIService
+--
++ PlanningAgent(data : StudentData)
++ buildContext(weekStart : LocalDate) : String
++ askPlanningAssistant(question : String, weekStart : LocalDate) : String</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1250</x>
+      <y>3870</y>
+      <w>550</w>
+      <h>170</h>
+    </coordinates>
+    <panel_attributes>OpenAIService
+--
+- API_URL : String
+- client : HttpClient
+--
++ askAI(prompt : String) : String
+- toJsonString(text : String) : String</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLNote</id>
+    <coordinates>
+      <x>20</x>
+      <y>4220</y>
+      <w>1960</w>
+      <h>65</h>
+    </coordinates>
+    <panel_attributes>7. APPLICATION ENTRY POINTS | GUI and CLI use StudentData, PlanningFacade, PlanningAgent, factories, and CommandManager</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>30</x>
+      <y>4320</y>
+      <w>590</w>
+      <h>110</h>
+    </coordinates>
+    <panel_attributes>Main
+--
+--
++ main(...) : void
+--
++ main(args : String[]) : void</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>690</x>
+      <y>4320</y>
+      <w>590</w>
+      <h>420</h>
+    </coordinates>
+    <panel_attributes>UniSyncCLI
+--
+- data : StudentData
+- scanner : Scanner
+- planningFacade : PlanningFacade
+- commandManager : CommandManager
+--
++ UniSyncCLI(data : StudentData)
++ start() : void
+- showMenu() : void
+- readText(prompt : String) : String
+- readInt(prompt : String) : int
+- readDate(prompt : String) : LocalDate
+- readDateTime(prompt : String) : LocalDateTime
+- addCourse() : void
+- viewCourses() : void
+- addTask() : void
+- viewTasks() : void
+- completeTask() : void
+- addCommitment() : void
+- undoLastAction() : void
+- viewCommitments() : void
+- generateSchedule() : void
+- analyzeWorkload() : void
+- checkConflicts() : void
+- askAI() : void
++ main(args : String[]) : void</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1350</x>
+      <y>4320</y>
+      <w>630</w>
+      <h>540</h>
+    </coordinates>
+    <panel_attributes>UniSyncGUI
+--
+- planningFacade : PlanningFacade
+- commandManager : CommandManager
+- data : StudentData
+- output : JTextArea
+- pageTitle : JLabel
+- pageSubtitle : JLabel
+- notificationLabel : JLabel
+--
++ UniSyncGUI(data : StudentData)
+- nav(panel : JPanel, label : String, action : Runnable) : void
+- show(title : String, subtitle : String, text : String) : void
+- ask(question : String) : String
+- askDate(question : String) : LocalDate
+- askDateTime(question : String) : LocalDateTime
+- dashboard() : void
+- addCourse() : void
+- viewCourses() : void
+- addTask() : void
+- viewTasks() : void
+- completeTask() : void
+- addCommitment() : void
+- undoLastAction() : void
+- viewCommitments() : void
+- generateSchedule() : void
+- analyzeWorkload() : void
+- checkConflicts() : void
+- createChatPage() : JPanel
+- askAI() : void
+- addChatMessage(sender : String, message : String) : JPanel
+- scrollChatToBottom() : void
+- sendChatMessage() : void
++ main(args : String[]) : void</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLNote</id>
+    <coordinates>
+      <x>20</x>
+      <y>4970</y>
+      <w>1960</w>
+      <h>140</h>
+    </coordinates>
+    <panel_attributes>CROSS-SECTION ASSOCIATIONS (omitted as long lines to preserve legibility):
+StudentData 1 -- 0..* AcademicTask; StudentData 1 -- 0..* StudentDataObserver; WeeklyScheduler 1 --&gt; 0..* StudySession (creates).
+PlanningAgent --&gt; StudentData, PlanningFacade, OpenAIService; CompleteTaskCommand --&gt; StudentData and AcademicTask.
+GUI/CLI --&gt; StudentData, PlanningFacade, PlanningAgent, CommandManager, and task factories; Main --&gt; GUI/CLI.</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>530</x>
+      <y>1480</y>
+      <w>140</w>
+      <h>20</h>
+    </coordinates>
+    <panel_attributes>lt=-
+scheduler</panel_attributes>
+    <additional_attributes>10;10;130;10</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1210</x>
+      <y>3400</y>
+      <w>200</w>
+      <h>20</h>
+    </coordinates>
+    <panel_attributes>lt=-
+history: Command[*]</panel_attributes>
+    <additional_attributes>190;10;10;10</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>990</x>
+      <y>3940</y>
+      <w>270</w>
+      <h>20</h>
+    </coordinates>
+    <panel_attributes>lt=-
+uses</panel_attributes>
+    <additional_attributes>10;10;260;10</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>240</x>
+      <y>1070</y>
+      <w>1500</w>
+      <h>150</h>
+    </coordinates>
+    <panel_attributes>lt=-
+courses 0..*</panel_attributes>
+    <additional_attributes>10;10;10;140;1490;140;1490;110</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>740</x>
+      <y>1110</y>
+      <w>1060</w>
+      <h>140</h>
+    </coordinates>
+    <panel_attributes>lt=-
+commitments 0..*</panel_attributes>
+    <additional_attributes>10;10;10;130;1050;130;1050;70</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>300</x>
+      <y>1550</y>
+      <w>1125</w>
+      <h>190</h>
+    </coordinates>
+    <panel_attributes>lt=-
+analyzer</panel_attributes>
+    <additional_attributes>10;130;10;180;1115;180;1115;10</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>350</x>
+      <y>1510</y>
+      <w>1470</w>
+      <h>260</h>
+    </coordinates>
+    <panel_attributes>lt=-
+conflictDetector</panel_attributes>
+    <additional_attributes>10;170;10;250;1460;250;1460;10</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>870</x>
+      <y>1630</y>
+      <w>130</w>
+      <h>180</h>
+    </coordinates>
+    <panel_attributes>lt=-
+strategy 1</panel_attributes>
+    <additional_attributes>10;10;10;80;120;80;120;170</additional_attributes>
+  </element>
+</diagram>

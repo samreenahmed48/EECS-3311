@@ -5,7 +5,6 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
 
 import unisync.model.AcademicTask;
@@ -15,14 +14,40 @@ import unisync.model.StudySession;
 
 public class WeeklyScheduler {
 
+    private SchedulingStrategy strategy;
+
+    // Default strategy preserves existing behavior.
+    public WeeklyScheduler() {
+        this.strategy = new EarliestDeadlineStrategy();
+    }
+
+    // Allows a scheduling strategy to be selected.
+    public WeeklyScheduler(SchedulingStrategy strategy) {
+        setStrategy(strategy);
+    }
+
+    // Strategy can be changed at runtime.
+    public void setStrategy(SchedulingStrategy strategy) {
+        if (strategy == null) {
+            throw new IllegalArgumentException(
+                    "Scheduling strategy cannot be null.");
+        }
+        this.strategy = strategy;
+    }
+
+    public String getStrategyName() {
+        return strategy.getName();
+    }
+
     public List<StudySession> generateSchedule(
             StudentData data, LocalDate weekStart) {
 
         List<StudySession> sessions = new ArrayList<>();
         List<AcademicTask> tasks = data.getTasks();
 
-        // Schedule assignments with earlier deadlines first.
-        tasks.sort(Comparator.comparing(AcademicTask::getDueDate));
+        // STRATEGY PATTERN:
+        // Delegate task prioritization to selected strategy.
+        strategy.prioritizeTasks(tasks);
 
         LocalDate weekEnd = weekStart.plusDays(6);
 
