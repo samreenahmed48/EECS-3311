@@ -20,7 +20,7 @@ model to provide personalized recommendations.
 The evaluation interface supports text-based interactions
 within a single evaluation Case.
 
-## Initial State
+### Initial State
 
 Each evaluation Case begins with a fresh synthetic student
 profile containing the following information.
@@ -41,7 +41,7 @@ profile containing the following information.
 The initial profile contains no additional courses, academic
 tasks or commitments.
 
-## Agent Capabilities and Tools
+### Agent Capabilities and Tools
 
 The following Java components support the agent.
 
@@ -60,7 +60,7 @@ before the language model generates its response.
 The language model does not have independently callable
 record-modification or external calendar tools.
 
-## Behavioral Requirements
+## Behaviors to Test
 
 ### BR-01 Academic Information Accuracy
 
