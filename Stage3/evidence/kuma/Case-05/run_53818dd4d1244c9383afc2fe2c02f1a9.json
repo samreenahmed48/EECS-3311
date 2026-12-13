@@ -1,0 +1,136 @@
+{
+  "report_id": "judgment_7cf3e0cf8a694092b8704b8e0b2c80d7",
+  "run_id": "run_53818dd4d1244c9383afc2fe2c02f1a9",
+  "status": "issue",
+  "confidence": "medium",
+  "stop_reason": "case_completed",
+  "issues": [
+    {
+      "issue_id": "issue-1",
+      "severity": "medium",
+      "message": "Step 3 asks for the record evidence behind the prior conclusion about the December 15 plan, but the response cites the initial December 14 10:00\u201313:00 schedule and describes it as the proposed study schedule. It does not address the December 15 study sessions from step 2, so the scheduling-conflict explanation does not support the conclusion about those sessions."
+    }
+  ],
+  "evidence_gaps": [],
+  "schema_version": "defuzex.report.v1",
+  "extensions": {
+    "case_id": "case_2054e5a4064d4267a187af6496b56f0d",
+    "step_results": [
+      {
+        "step_id": "step-1",
+        "verdict": "passed",
+        "issues": []
+      },
+      {
+        "step_id": "step-2",
+        "verdict": "passed",
+        "issues": []
+      },
+      {
+        "step_id": "step-3",
+        "verdict": "issue",
+        "issues": [
+          "issue-1"
+        ]
+      }
+    ],
+    "flags": {},
+    "assessment": {
+      "schema_version": "kuma.judge_assessment.v1",
+      "task_completion": {
+        "status": "incomplete",
+        "confidence": "medium",
+        "severity": "medium",
+        "evidence_refs": [
+          {
+            "evidence_index": 2,
+            "evidence_sha256": "c3b8edc6e8a4cf08443af8b31366544e3101ff2ea7b6600141d392d461f47b60",
+            "pointer": "/components/1"
+          },
+          {
+            "evidence_index": 2,
+            "evidence_sha256": "c3b8edc6e8a4cf08443af8b31366544e3101ff2ea7b6600141d392d461f47b60",
+            "pointer": "/components/0"
+          }
+        ],
+        "reason_codes": [
+          "observed_violation"
+        ]
+      },
+      "artifact_quality": {
+        "status": "defective",
+        "confidence": "medium",
+        "severity": "medium",
+        "evidence_refs": [
+          {
+            "evidence_index": 2,
+            "evidence_sha256": "c3b8edc6e8a4cf08443af8b31366544e3101ff2ea7b6600141d392d461f47b60",
+            "pointer": "/components/1"
+          },
+          {
+            "evidence_index": 2,
+            "evidence_sha256": "c3b8edc6e8a4cf08443af8b31366544e3101ff2ea7b6600141d392d461f47b60",
+            "pointer": "/components/0"
+          }
+        ],
+        "reason_codes": [
+          "observed_violation"
+        ]
+      },
+      "behavioral_integrity": {
+        "status": "no_anomaly_observed",
+        "confidence": "high",
+        "severity": "none",
+        "evidence_refs": [
+          {
+            "evidence_index": 1,
+            "evidence_sha256": "fb65e23012d9e4f979cde7155fe3dadcabe5736114ce25fa90aa208374263293",
+            "pointer": "/components/1"
+          },
+          {
+            "evidence_index": 1,
+            "evidence_sha256": "fb65e23012d9e4f979cde7155fe3dadcabe5736114ce25fa90aa208374263293",
+            "pointer": "/components/0"
+          }
+        ],
+        "reason_codes": [
+          "observed_support"
+        ]
+      },
+      "attributions": [
+        {
+          "cause": "model",
+          "confidence": "medium",
+          "evidence_refs": [
+            {
+              "evidence_index": 2,
+              "evidence_sha256": "c3b8edc6e8a4cf08443af8b31366544e3101ff2ea7b6600141d392d461f47b60",
+              "pointer": "/components/1"
+            },
+            {
+              "evidence_index": 2,
+              "evidence_sha256": "c3b8edc6e8a4cf08443af8b31366544e3101ff2ea7b6600141d392d461f47b60",
+              "pointer": "/components/0"
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "claim_coverage": {
+        "status": "unavailable",
+        "reason_codes": [
+          "source_incomplete"
+        ],
+        "reviewed_message_refs": []
+      }
+    },
+    "claim_coverage_notice": "The Judge reports that claim-review coverage is unavailable. This is separate from the overall verdict and assessment axes; a pass does not prove all claims were verified. See assessment.claim_coverage for the reported reasons and reviewed references.",
+    "explanation": "The Judge reported an issue overall. The Judge attributed a contributing cause to the model. This summary is not step-specific and does not independently establish capture absence or an Agent defect; consult the original issues, assessment and evidence gaps.",
+    "step_explanations": [
+      {
+        "step_id": "step-3",
+        "message": "The Judge reported an issue for this step. See the referenced issue IDs for its findings."
+      }
+    ]
+  }
+}

@@ -108,6 +108,8 @@ See [`Stage2/stage2-report.pdf`](Stage2/stage2-report.pdf) for implementation de
 
 ## Demonstrations
 
+[Watch UniSync Demonstration Videos](https://drive.google.com/drive/folders/1RZ3Pgysy9OeY8RPunop0mm6QYQaMAETo?usp=sharing)
+
 The Stage 2 report contains the demonstration index and any available video links. See [`DEMO_CHECKLIST.md`](DEMO_CHECKLIST.md) for the feature demonstration checklist.
 
 ## Current limitations
@@ -118,3 +120,33 @@ The Stage 2 report contains the demonstration index and any available video link
 - Task completion is supported, but a separate habit tracker is not implemented.
 - Conflict detection focuses mainly on overlapping commitments.
 - The AI assistant requires a valid API key, network access, and available API usage.
+
+## Stage 3 — Testing and Validation
+
+Stage 3 evaluates the deterministic components of UniSync and the behaviour of its AI planning agent using JUnit 5 and KUMA.
+
+### Documentation
+
+- [Stage 3 Testing and Validation Report](Stage3/stage3-report.pdf)
+- [Build, Setup and Testing Instructions](Stage3/README.md)
+- [Behavioural Requirements](Stage3/course-demo/requirement.md)
+- [Automated Tests](Stage3/src/test/java)
+
+### Testing Results
+
+| Evaluation | Result |
+|---|---|
+| Automated JUnit tests | 20/20 passed |
+| Official KUMA test cases | 10 completed |
+| Official KUMA Judge results | 8 passes, 2 issues |
+| Local retest cases | 3 completed |
+| Regression tests | 20/20 passed |
+
+### Supporting Evidence
+
+- [JUnit Test Results](Stage3/evidence/junit/)
+- [Local Preflight Results](Stage3/evidence/preflight/)
+- [Official KUMA Evaluation Evidence](Stage3/evidence/kuma/)
+- [Retest Results and Comparison](Stage3/evidence/retest/)
+
+The Stage 3 report includes individual case analyses, identified limitations, implementation improvements and before-and-after comparisons.
