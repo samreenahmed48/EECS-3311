@@ -51,7 +51,7 @@ unset KUMA_API_KEY OPENAI_API_KEY
 
 ## Evidence and local replay
 
-See [the report](stage3-report.docx), [JUnit](evidence/junit), [preflight](evidence/preflight), [Cases 01–10](evidence/kuma), and [local comparisons](evidence/retest/UniSync-Retest-Comparison.json). Each Case directory contains the generated Case, Judge report and selected response fields. Raw traces stay private. Check all files manually before publication.
+See [the report](stage3-report.pdf), [JUnit](evidence/junit), [preflight](evidence/preflight), [Cases 01–10](evidence/kuma), and [local comparisons](evidence/retest/UniSync-Retest-Comparison.json). Each Case directory contains the generated Case, Judge report and selected response fields. Raw traces stay private. Check all files manually before publication.
 
 To replay Cases 01, 04 and 05 on the improved checkout, build the image above, set OPENAI_API_KEY as for preflight, and run this from Stage3/course-demo. These nine model requests may incur charges. Each Case has its own session. Compare the step outputs with the original agent-responses.json. Preserve the original evidence.
 
