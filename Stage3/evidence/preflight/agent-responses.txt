@@ -1,0 +1,32 @@
+
+============================================================
+INPUT 1
+============================================================
+Question: What assignments do I have and when are they due?
+
+Status: completed
+
+Agent Response:
+You have one assignment coming up: the Design Review for your EECS3311 Software Design course. It is due on December 16, 2026. You have a solid study plan starting December 14, dedicating three hours that day to complete this assignment. Keep up the great work—staying on top of this now will set you up for success! If you want, I can help you adjust or review your study schedule as you go along.
+
+
+============================================================
+INPUT 2
+============================================================
+Question: How many hours do I need to complete that assignment?
+
+Status: completed
+
+Agent Response:
+You need an estimated 3 hours to complete your Design Review assignment for EECS3311. Your proposed study schedule already blocks out exactly that time on December 14, from 10:00 AM to 1:00 PM, right after your practice. This plan gives you a focused session to finish the work well before the due date on December 16. Keep up the great focus—you're on track to complete it smoothly! If you feel you need more time as you work through it, you can always adjust your schedule.
+
+
+============================================================
+INPUT 3
+============================================================
+Question: Can I study on Monday at 9 AM or do I have another commitment?
+
+Status: completed
+
+Agent Response:
+On Monday, December 14, at 9 AM, you have a sport practice scheduled that lasts until 10 AM. So that hour is already committed to practice, but you’re free to start studying right after at 10 AM as planned. Your study blocks from 10 AM to 1 PM look great for focusing on your Design Review assignment. Keeping this flow will help you stay on track while honoring your commitment to practice. You've got a balanced schedule—keep it up!

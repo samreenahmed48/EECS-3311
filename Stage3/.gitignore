@@ -1,0 +1,9 @@
+target/
+**/target/
+course-demo/results/
+course-demo/*.jar
+course-demo/catalog.json
+.env
+.env.*
+*.log
+.DS_Store

@@ -18,9 +18,13 @@ public class PlanningAgent {
     private final OpenAIService aiService;
 
     public PlanningAgent(StudentData data) {
+        this(data, new OpenAIService());
+    }
+
+    public PlanningAgent(StudentData data, OpenAIService service) {
         this.data = data;
         this.planningFacade = new PlanningFacade();
-        this.aiService = new OpenAIService();
+        this.aiService = service;
     }
 
     public String buildContext(LocalDate weekStart) {
